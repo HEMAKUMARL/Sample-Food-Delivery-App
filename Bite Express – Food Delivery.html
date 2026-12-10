@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bite Express – Food Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6fb;--card:#fff;--ink:#201c33;--mute:#77738a;--line:#ebe9f3;--red:#e8383d;--amber:#ffb400;--green:#1f9d55;--sh:0 8px 30px rgba(32,28,51,.08);--pad:clamp(16px,4vw,64px)}
+body.dark{--bg:#13111c;--card:#1d1a2b;--ink:#f4f2fb;--mute:#a29fb6;--line:#322e46;--sh:0 8px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .2s}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{width:100%;padding:0 var(--pad)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:30;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:70px}
+.logo{font-weight:800;font-size:25px;color:var(--red);letter-spacing:-.5px}
+.logo span{color:var(--amber)}
+.loc{font-size:13px;color:var(--mute);line-height:1.3}
+.loc b{color:var(--ink);display:block;font-size:14px}
+.sbox{flex:1;max-width:560px;margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:14px;padding:0 16px}
+.sbox input{flex:1;border:0;background:none;padding:13px 0;outline:0;min-width:0}
+.pill{padding:10px 16px;border-radius:14px;background:var(--bg);font-weight:600;font-size:14px}
+.cartbtn{background:var(--red);color:#fff;display:flex;gap:8px;align-items:center}
+.cartbtn b{background:#fff;color:var(--red);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+
+/* HERO (full width) */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;padding:56px var(--pad);background:linear-gradient(120deg,#e8383d,#ff7a3d 65%,#ffb400);color:#fff;overflow:hidden}
+.hero h1{font-size:clamp(32px,5vw,64px);line-height:1.06;font-weight:800;letter-spacing:-1.5px;max-width:14ch}
+.hero p{margin:16px 0 26px;opacity:.95;max-width:480px;font-size:17px}
+.cta{background:#fff;color:var(--red);font-weight:700;padding:15px 34px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.stats{display:flex;gap:34px;margin-top:30px;font-size:13px}
+.stats b{display:block;font-size:22px}
+.collage{position:relative;height:340px}
+.collage img{position:absolute;border-radius:50%;object-fit:cover;border:7px solid rgba(255,255,255,.92);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.collage img:nth-child(1){width:250px;height:250px;right:150px;top:0}
+.collage img:nth-child(2){width:180px;height:180px;left:5%;bottom:0}
+.collage img:nth-child(3){width:160px;height:160px;right:30px;bottom:6px}
+
+/* OFFERS */
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0 6px}
+.offer{border-radius:20px;padding:22px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.offer h3{font-size:19px}.offer p{font-size:13px;opacity:.92}
+.offer code{background:rgba(255,255,255,.25);padding:5px 12px;border-radius:8px;font-weight:700;font-size:12px}
+.o1{background:linear-gradient(135deg,#6a4cff,#9a7bff)}.o2{background:linear-gradient(135deg,#0fa968,#4cd08f)}.o3{background:linear-gradient(135deg,#ff5a7a,#ff9a6a)}
+
+h2{font-size:23px;font-weight:700;letter-spacing:-.3px}
+.sec{margin:30px 0 12px}
+.cats{display:flex;gap:22px;overflow-x:auto;padding:6px 4px 16px;scrollbar-width:none}
+.cat{flex:none;text-align:center;width:100px;font-size:13px;font-weight:600;color:var(--mute)}
+.cat .ci{width:92px;height:92px;border-radius:50%;margin:0 auto 8px;overflow:hidden;border:3px solid transparent;box-shadow:var(--sh);background:var(--card);display:grid;place-items:center;font-size:38px;transition:.2s}
+.cat img{width:100%;height:100%;object-fit:cover}
+.cat:hover .ci{transform:translateY(-3px)}
+.cat.on{color:var(--red)}.cat.on .ci{border-color:var(--red)}
+
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 20px}
+.tools small{color:var(--mute);font-size:14px;font-weight:400;margin-left:8px}
+.tr{display:flex;gap:14px;align-items:center}
+.tr select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+.sw input{accent-color:var(--green);width:18px;height:18px}
+
+/* DISHES – fills full width */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px;padding-bottom:80px}
+.dish{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .2s}
+.dish:hover{transform:translateY(-4px)}
+.pic{height:210px;position:relative;overflow:hidden;background:var(--line);display:grid;place-items:center;font-size:64px}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dish:hover .pic img{transform:scale(1.08)}
+.pic::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(transparent,rgba(0,0,0,.5));pointer-events:none}
+.vt{position:absolute;top:12px;left:12px;z-index:2;width:20px;height:20px;border:2px solid var(--green);border-radius:5px;background:#fff;display:grid;place-items:center}
+.vt::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--green)}
+.vt.nv{border-color:var(--red)}.vt.nv::after{background:var(--red)}
+.bs{position:absolute;top:12px;right:12px;z-index:2;background:var(--amber);color:#201c33;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
+.eta{position:absolute;bottom:10px;left:12px;z-index:2;color:#fff;font-size:12px;font-weight:600}
+.body{padding:15px 17px 17px;display:flex;flex-direction:column;gap:4px;flex:1}
+.body h3{font-size:16px;font-weight:600}
+.meta{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.rate{background:var(--green);color:#fff;border-radius:7px;padding:1px 7px;font-weight:600}
+.foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:700;font-size:18px}
+.price s{color:var(--mute);font-size:12px;font-weight:400;margin-left:6px}
+.add{border:2px solid var(--red);color:var(--red);font-weight:700;border-radius:12px;padding:6px 26px;transition:.15s}
+.add:hover{background:var(--red);color:#fff}
+.qty{display:flex;align-items:center;background:var(--red);color:#fff;border-radius:12px;font-weight:700}
+.qty button{color:#fff;width:34px;height:34px;font-size:18px}
+.qty span{min-width:24px;text-align:center}
+.none{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 0}
+
+/* DRAWER */
+.scrim{position:fixed;inset:0;background:rgba(10,8,20,.55);z-index:40;opacity:0;pointer-events:none;transition:.2s}
+.scrim.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);z-index:50;transform:translateX(100%);transition:transform .28s;display:flex;flex-direction:column}
+aside.on{transform:none}
+.ah{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.ab{flex:1;overflow-y:auto;padding:8px 22px 22px}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.li img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.li .t{flex:1;font-size:14px;font-weight:600}.li .t small{display:block;color:var(--mute);font-weight:400}
+.li .qty button{width:28px;height:28px}
+.cp{display:flex;gap:8px;margin:16px 0 4px}
+.cp input,.f{flex:1;width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);outline:0}
+.cp button{background:var(--ink);color:var(--bg);border-radius:12px;padding:0 18px;font-weight:600}
+.msg{font-size:12.5px;min-height:18px;margin-bottom:6px}
+.bill{font-size:14px;margin:10px 0}
+.bill div{display:flex;justify-content:space-between;padding:4px 0;color:var(--mute)}
+.bill .g{color:var(--green)}
+.bill .tot{color:var(--ink);font-weight:700;font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.go{width:100%;background:var(--red);color:#fff;border-radius:14px;padding:15px;font-weight:700;margin-top:10px}
+.go.alt{background:var(--bg);color:var(--ink)}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+.err{color:var(--red);font-size:13px;min-height:20px;margin-top:6px}
+.empty{text-align:center;color:var(--mute);padding:70px 0}
+.empty div{font-size:60px}
+.done{text-align:center;padding-top:20px}
+.done .big{font-size:70px;animation:pop .5s}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+.track{list-style:none;text-align:left;margin:22px 4px}
+.track li{padding:10px 0 10px 40px;position:relative;color:var(--mute);font-size:14px}
+.track li::before{content:"";position:absolute;left:5px;top:12px;width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--line);z-index:1;transition:.4s}
+.track li::after{content:"";position:absolute;left:13px;top:30px;bottom:-12px;width:2px;background:var(--line)}
+.track li:last-child::after{display:none}
+.track li.ok{color:var(--ink);font-weight:600}
+.track li.ok::before{background:var(--green);border-color:var(--green)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:14px;z-index:70;transition:.25s;font-weight:500;font-size:14px}
+.toast.on{transform:translate(-50%,0)}
+
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:34px var(--pad)}.collage{display:none}.offers{grid-template-columns:1fr}.loc{display:none}.sbox{max-width:none}}
+@media(max-width:520px){.nav{flex-wrap:wrap;height:auto;padding:10px 0}.sbox{order:5;flex-basis:100%}.logo{margin-right:auto}.grid{grid-template-columns:1fr 1fr;gap:14px}.pic{height:140px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav">
+  <div class="logo">Bite<span>Express</span></div>
+  <div class="loc">Deliver to<b>Sholinganallur, Chennai ▾</b></div>
+  <div class="sbox">🔍<input id="q" type="search" placeholder="Search for biryani, momos, dosa…"></div>
+  <button class="pill" id="theme" aria-label="Toggle theme">🌓</button>
+  <button class="pill cartbtn" id="open">🛒 Cart <b id="count">0</b></button>
+</div></nav>
+
+<section class="hero">
+  <div>
+    <h1>Craving something delicious?</h1>
+    <p>Biryani, pizza, dosa, snacks and desserts from your favourite kitchens, delivered in about 30 minutes.</p>
+    <button class="cta" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Order now</button>
+    <div class="stats"><div><b>55+</b>Dishes</div><div><b>30 min</b>Avg. delivery</div><div><b>4.5★</b>Rated</div></div>
+  </div>
+  <div class="collage">
+    <img src="https://foodish-api.com/images/biryani/biryani2.jpg" alt="Biryani">
+    <img src="https://foodish-api.com/images/pizza/pizza2.jpg" alt="Pizza">
+    <img src="https://foodish-api.com/images/burger/burger2.jpg" alt="Burger">
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="offers">
+    <div class="offer o1"><div><h3>₹50 off</h3><p>On orders above ₹299</p></div><code>BITE50</code></div>
+    <div class="offer o2"><div><h3>Free delivery</h3><p>Use on any order</p></div><code>FREEDEL</code></div>
+    <div class="offer o3"><div><h3>20% off up to ₹100</h3><p>Weekend special</p></div><code>YUMMY20</code></div>
+  </section>
+
+  <div class="sec"><h2>What’s on your mind?</h2></div>
+  <div class="cats" id="cats"></div>
+
+  <div class="tools" id="menu">
+    <h2 id="title">All dishes</h2>
+    <div class="tr">
+      <label class="sw"><input type="checkbox" id="veg"> Veg only</label>
+      <select id="sort">
+        <option value="rec">Recommended</option>
+        <option value="rate">Rating: high to low</option>
+        <option value="lo">Price: low to high</option>
+        <option value="hi">Price: high to low</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside id="panel"><div class="ah"><h2 id="ptitle">Your cart</h2><button class="pill" id="close">✕</button></div><div class="ab" id="body"></div></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Row format: name, category, price, veg(1/0), rating, image, [tag]
+   image = "folder/number"  -> real food photo (foodish-api: biryani, pizza, burger, dosa, idly, butter-chicken, pasta, dessert, rice, samosa)
+   image = "keyword"        -> real photo found by keyword
+   image = "images/my.jpg"  -> your own photo (recommended for exact match) */
+const CATS=["All","Biryani","Pizza","Burgers","South Indian","North Indian","Chinese","Snacks","Pasta","Desserts","Drinks"];
+const RAW=[
+["Chicken Dum Biryani","Biryani",249,0,4.5,"biryani/1","Bestseller"],["Veg Biryani","Biryani",189,1,4.2,"biryani/12"],["Mutton Biryani","Biryani",329,0,4.6,"biryani/25"],["Hyderabadi Egg Biryani","Biryani",199,0,4.3,"biryani/7"],
+["Margherita Pizza","Pizza",229,1,4.3,"pizza/1"],["Pepperoni Pizza","Pizza",299,0,4.4,"pizza/5","Bestseller"],["Farmhouse Veg Pizza","Pizza",279,1,4.2,"pizza/9"],["Chicken Tikka Pizza","Pizza",319,0,4.5,"pizza/14"],
+["Classic Cheeseburger","Burgers",159,0,4.2,"burger/1"],["Crispy Veg Burger","Burgers",129,1,4.0,"burger/4"],["Spicy Chicken Burger","Burgers",179,0,4.4,"burger/8","Bestseller"],["Double Patty Burger","Burgers",229,0,4.5,"burger/12"],
+["Masala Dosa","South Indian",99,1,4.6,"dosa/1","Bestseller"],["Idli Sambar (3 pcs)","South Indian",69,1,4.4,"idly/1"],["Ghee Podi Dosa","South Indian",119,1,4.5,"dosa/6"],["Medu Vada (2 pcs)","South Indian",59,1,4.3,"idly/9"],["Rava Dosa","South Indian",109,1,4.4,"dosa/12"],
+["Butter Chicken","North Indian",289,0,4.7,"butter-chicken/1","Bestseller"],["Chicken Curry","North Indian",259,0,4.4,"butter-chicken/6"],["Paneer Butter Masala","North Indian",249,1,4.5,"paneer,curry"],["Dal Makhani","North Indian",199,1,4.4,"dal,lentil"],["Garlic Naan (2 pcs)","North Indian",79,1,4.3,"naan,bread"],["Jeera Rice","North Indian",129,1,4.0,"rice/1"],
+["Veg Hakka Noodles","Chinese",149,1,4.1,"noodles,vegetable"],["Chicken Fried Rice","Chinese",179,0,4.3,"rice/4"],["Gobi Manchurian","Chinese",139,1,4.2,"manchurian"],["Chilli Chicken","Chinese",219,0,4.4,"chilli,chicken"],
+["Samosa (2 pcs)","Snacks",49,1,4.4,"samosa/1","Bestseller"],["Crispy Samosa Chaat","Snacks",89,1,4.3,"samosa/6"],["Pav Bhaji","Snacks",129,1,4.5,"pavbhaji"],["Vada Pav","Snacks",59,1,4.3,"vadapav"],["Peri Peri Fries","Snacks",99,1,4.2,"french,fries"],["Chicken Nuggets","Snacks",149,0,4.3,"chicken,nuggets"],["Veg Momos (8 pcs)","Snacks",109,1,4.4,"momos,dumplings"],["Paneer Tikka","Snacks",189,1,4.5,"paneer,tikka"],["Chicken 65","Snacks",169,0,4.6,"fried,chicken"],["Pani Puri","Snacks",59,1,4.5,"panipuri"],["Loaded Nachos","Snacks",139,1,4.2,"nachos"],["Grilled Sandwich","Snacks",99,1,4.1,"grilled,sandwich"],["Onion Pakora","Snacks",79,1,4.2,"pakora"],
+["White Sauce Pasta","Pasta",189,1,4.3,"pasta/1"],["Red Sauce Pasta","Pasta",179,1,4.2,"pasta/6"],["Chicken Alfredo Pasta","Pasta",239,0,4.5,"pasta/10"],
+["Chocolate Lava Cake","Desserts",119,1,4.7,"dessert/1","Bestseller"],["Gulab Jamun (2 pcs)","Desserts",79,1,4.5,"gulabjamun"],["Brownie Sundae","Desserts",149,1,4.6,"dessert/5"],["Vanilla Ice Cream","Desserts",89,1,4.2,"ice,cream"],["Rasmalai (2 pcs)","Desserts",99,1,4.4,"rasmalai"],["Chocolate Cake Slice","Desserts",129,1,4.5,"dessert/9"],
+["Mango Lassi","Drinks",89,1,4.6,"lassi,mango"],["Cold Coffee","Drinks",109,1,4.3,"iced,coffee"],["Fresh Lime Soda","Drinks",69,1,4.0,"lime,soda"],["Oreo Milkshake","Drinks",139,1,4.5,"milkshake"],["Masala Chai","Drinks",39,1,4.4,"chai,tea"]
+];
+const src=(i,n)=>{
+  if(/^(https?:|\.|\/|images)/.test(i))return i;
+  if(/^[a-z-]+\/\d+$/.test(i)){const[f,k]=i.split("/");return `https://foodish-api.com/images/${f}/${f}${k}.jpg`}
+  return `https://loremflickr.com/640/440/${i},food/all?lock=${n+20}`;
+};
+const D=RAW.map((r,i)=>({id:i,name:r[0],cat:r[1],price:r[2],veg:r[3],rate:r[4],img:src(r[5],i),tag:r[6]||"",mrp:Math.round(r[2]*1.2/5)*5,eta:20+(i*7)%20}));
+const COUPONS={BITE50:{min:299,off:s=>50},YUMMY20:{min:199,off:s=>Math.min(100,Math.round(s*.2))},FREEDEL:{min:0,off:()=>0,free:true}};
+
+const $=id=>document.getElementById(id);
+const inr=n=>"₹"+n.toLocaleString("en-IN");
+const fb=`onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍽️'}))"`;
+let cat="All",step="cart",coupon="",cart={};
+try{cart=JSON.parse(localStorage.getItem("be_cart")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("be_cart",JSON.stringify(cart))}catch(e){}};
+const qtyAll=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1700)}
+
+function bill(){
+  const s=Object.entries(cart).reduce((a,[id,q])=>a+D[id].price*q,0);
+  const c=COUPONS[coupon];let off=0,free=false;
+  if(c&&s>=c.min){off=c.off(s);free=!!c.free}else if(c)coupon="";
+  const fee=(s>=499||free||!s)?0:35,gst=Math.round((s-off)*.05);
+  return{s,off,fee,gst,t:s-off+fee+gst};
+}
+function renderCats(){
+  $("cats").innerHTML=CATS.map(c=>{const d=D.find(x=>x.cat===c);
+    return `<button class="cat ${c===cat?"on":""}" data-c="${c}"><div class="ci">${d?`<img src="${d.img}" alt="" ${fb}>`:"🍽️"}</div>${c}</button>`}).join("");
+}
+function ctl(id){const q=cart[id]||0;
+  return q?`<div class="qty"><button data-m="${id}" aria-label="Remove one">−</button><span>${q}</span><button data-p="${id}" aria-label="Add one">+</button></div>`:`<button class="add" data-p="${id}">ADD</button>`}
+function renderGrid(){
+  const s=$("q").value.trim().toLowerCase(),v=$("veg").checked,so=$("sort").value;
+  let l=D.filter(d=>(cat==="All"||d.cat===cat)&&(!v||d.veg)&&(!s||(d.name+" "+d.cat).toLowerCase().includes(s)));
+  if(so==="rate")l.sort((a,b)=>b.rate-a.rate);if(so==="lo")l.sort((a,b)=>a.price-b.price);if(so==="hi")l.sort((a,b)=>b.price-a.price);
+  $("title").innerHTML=`${cat==="All"?"All dishes":cat}<small>${l.length} items</small>`;
+  $("grid").innerHTML=l.length?l.map(d=>`<article class="dish"><div class="pic"><img src="${d.img}" alt="${d.name}" loading="lazy" ${fb}><span class="vt ${d.veg?"":"nv"}"></span>${d.tag?`<span class="bs">★ ${d.tag}</span>`:""}<span class="eta">⏱ ${d.eta} min</span></div><div class="body"><h3>${d.name}</h3><div class="meta"><span class="rate">★ ${d.rate}</span>${d.cat}</div><div class="foot"><span class="price">${inr(d.price)}<s>${inr(d.mrp)}</s></span><span id="c${d.id}">${ctl(d.id)}</span></div></div></article>`).join(""):`<div class="none"><div style="font-size:56px">😕</div>No dishes found. Try another search or category.</div>`;
+}
+function sync(){
+  $("count").textContent=qtyAll();save();
+  D.forEach(d=>{const e=$("c"+d.id);if(e)e.innerHTML=ctl(d.id)});
+  if($("panel").classList.contains("on")&&step==="cart")renderPanel();
+}
+const change=(id,n)=>{cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];sync()};
+
+function renderPanel(){
+  const b=$("body");
+  if(step==="cart"){
+    $("ptitle").textContent="Your cart";
+    if(!qtyAll()){b.innerHTML=`<div class="empty"><div>🛒</div>Your cart is empty.<br>Add something tasty!</div>`;return}
+    const x=bill();
+    b.innerHTML=Object.entries(cart).map(([id,q])=>{const d=D[id];return `<div class="li"><img src="${d.img}" alt="" ${fb}><div class="t">${d.name}<small>${inr(d.price)} each</small></div><div class="qty"><button data-m="${id}">−</button><span>${q}</span><button data-p="${id}">+</button></div><b>${inr(d.price*q)}</b></div>`}).join("")
+    +`<div class="cp"><input id="cin" placeholder="Coupon code" value="${coupon}"><button data-go="coupon">Apply</button></div><div class="msg" id="cmsg">${coupon?"✅ "+coupon+" applied":""}</div>
+    <div class="bill"><div><span>Item total</span><span>${inr(x.s)}</span></div>${x.off?`<div class="g"><span>Coupon discount</span><span>−${inr(x.off)}</span></div>`:""}<div><span>Delivery fee</span><span>${x.fee?inr(x.fee):"FREE"}</span></div><div><span>GST (5%)</span><span>${inr(x.gst)}</span></div><div class="tot"><span>To pay</span><span>${inr(x.t)}</span></div></div>
+    <button class="go" data-go="checkout">Proceed to checkout</button>`;
+  }else if(step==="checkout"){
+    $("ptitle").textContent="Checkout";
+    b.innerHTML=`<label for="n">Full name</label><input class="f" id="n"><label for="ph">Mobile number</label><input class="f" id="ph" maxlength="10" inputmode="numeric"><label for="ad">Delivery address</label><input class="f" id="ad"><label for="py">Payment method</label><select class="f" id="py"><option>UPI</option><option>Credit / Debit card</option><option>Cash on delivery</option></select><div class="err" id="err"></div><div class="bill"><div class="tot"><span>To pay</span><span>${inr(bill().t)}</span></div></div><button class="go" data-go="place">Place order</button><button class="go alt" data-go="cart">Back to cart</button>`;
+  }
+}
+function applyCoupon(){
+  const c=$("cin").value.trim().toUpperCase(),def=COUPONS[c],s=bill().s;
+  if(!def){coupon="";$("cmsg").innerHTML=`<span style="color:var(--red)">Invalid coupon code.</span>`;return}
+  if(s<def.min){coupon="";$("cmsg").innerHTML=`<span style="color:var(--red)">Add items worth ${inr(def.min-s)} more to use ${c}.</span>`;return}
+  coupon=c;renderPanel();toast("Coupon applied 🎉");
+}
+function place(){
+  const n=$("n").value.trim(),p=$("ph").value.trim(),a=$("ad").value.trim();
+  if(!n||!a)return $("err").textContent="Please enter your name and address.";
+  if(!/^[6-9]\d{9}$/.test(p))return $("err").textContent="Enter a valid 10-digit mobile number.";
+  const id="BE"+Math.floor(100000+Math.random()*900000),amt=bill().t,pay=$("py").value;
+  cart={};coupon="";sync();step="done";$("ptitle").textContent="Order placed";
+  $("body").innerHTML=`<div class="done"><div class="big">🎉</div><h2>Thanks, ${n.replace(/[<>&]/g,"")}!</h2><p style="color:var(--mute);font-size:14px;margin-top:6px">Order #${id} · ${inr(amt)} · ${pay}</p><ul class="track" id="trk"><li class="ok">Order confirmed</li><li>Restaurant is preparing your food</li><li>Rider picked up your order</li><li>Delivered to ${a.replace(/[<>&]/g,"")}</li></ul><button class="go" data-go="close">Order more</button></div>`;
+  [...document.querySelectorAll("#trk li")].slice(1).forEach((e,i)=>setTimeout(()=>e.classList.add("ok"),(i+1)*2500));
+}
+const openP=()=>{step="cart";renderPanel();$("panel").classList.add("on");$("scrim").classList.add("on")};
+const closeP=()=>{$("panel").classList.remove("on");$("scrim").classList.remove("on")};
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  const d=t.dataset;
+  if(d.c){cat=d.c;renderCats();renderGrid()}
+  else if(d.p){change(+d.p,1);if(cart[d.p]===1&&!$("panel").classList.contains("on"))toast(D[d.p].name+" added to cart")}
+  else if(d.m)change(+d.m,-1);
+  else if(d.go==="checkout"){step="checkout";renderPanel()}
+  else if(d.go==="cart"){step="cart";renderPanel()}
+  else if(d.go==="coupon")applyCoupon();
+  else if(d.go==="place")place();
+  else if(d.go==="close")closeP();
+});
+$("open").onclick=openP;$("close").onclick=closeP;$("scrim").onclick=closeP;
+$("q").oninput=renderGrid;$("veg").onchange=renderGrid;$("sort").onchange=renderGrid;
+$("theme").onclick=()=>document.body.classList.toggle("dark");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeP()});
+renderCats();renderGrid();$("count").textContent=qtyAll();
+</script>
+</body>
+</html>
